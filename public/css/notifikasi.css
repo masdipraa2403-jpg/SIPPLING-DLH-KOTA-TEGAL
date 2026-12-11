@@ -1,0 +1,106 @@
+:root {
+    --green-dark: #14532D;
+    --green-deep: #166534;
+    --green: #16A34A;
+    --green-medium: #15803D;
+    --green-light: #4ADE80;
+    --green-soft: #DCFCE7;
+    --green-pale: #F0FDF4;
+    --white: #ffffff;
+    --border: #DCFCE7;
+    --text: #14532D;
+    --muted: #64748B;
+    --muted-light: #CBD5E1;
+    --primary: var(--green-dark);
+    --primary-dark: var(--green-deep);
+    --primary-light: var(--green-soft);
+    --surface: var(--white);
+    --surface-dark: var(--green-pale);
+    --text-dark: var(--text);
+    --text-muted: var(--muted);
+    --border-light: var(--green-soft);
+    --success: var(--green);
+    --success-light: var(--green-soft);
+    --blue: #3B82F6;
+    --blue-light: #93C5FD;
+    --danger: #DC2626;
+    --danger-light: #FEF2F2;
+    --info: var(--green);
+    --info-light: var(--green-soft);
+    --warning: #EAB308;
+    --warning-light: #FEFCE8;
+    --sidebar-width: 260px;
+    --navbar-height: 76px;
+    --shadow-sm: 0 2px 8px rgba(20, 83, 45, 0.08);
+    --shadow-md: 0 8px 24px rgba(20, 83, 45, 0.10);
+    --shadow-lg: 0 15px 35px rgba(20, 83, 45, 0.12);
+}
+/* Halaman notifikasi mengikuti lebar main dari layout */
+.notification-page {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 24px 28px 40px;
+    box-sizing: border-box;
+    color: var(--text, #14532D);
+}
+
+/* Pastikan elemen tidak melebar keluar dari main */
+.notification-page,
+.notification-page * {
+    box-sizing: border-box;
+}
+
+/* Header */
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+/* Kartu mengikuti lebar area konten */
+.notification-card {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 14px;
+}
+
+/* Isi kartu */
+.notification-card-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px 22px;
+}
+
+.notification-card-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.notification-card-action {
+    flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .notification-page {
+        padding: 20px 16px 32px;
+    }
+
+    .notification-card-body {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .notification-card-action {
+        align-self: flex-start;
+    }
+}

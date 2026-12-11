@@ -1,0 +1,739 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oxanium:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --frontend-green-dark: #14532D;
+    --frontend-green-deep: #166534;
+    --frontend-green: #16A34A;
+    --frontend-green-medium: #15803D;
+    --frontend-green-light: #4ADE80;
+    --frontend-green-soft: #DCFCE7;
+    --frontend-green-pale: #F0FDF4;
+    --frontend-white: #ffffff;
+    --frontend-border: #DCFCE7;
+    --frontend-text: #14532D;
+    --frontend-muted: #64748B;
+}
+
+* {box-sizing: border-box;}
+html, body { min-height: 100%;}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: var(--frontend-text);
+    background: var(--frontend-green-pale);
+    font-family: "Inter", sans-serif;
+}
+
+/*AUTH PAGE*/
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background:
+        radial-gradient(
+            circle at 5% 10%,
+            rgba(20, 83, 45, .07),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 95% 90%,
+            rgba(22, 163, 74, .05),
+            transparent 26%
+        ),
+        var(--frontend-green-pale);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 1000px;
+}
+
+/*AUTH CARD 40% LOGO | 60% FORM */
+.auth-card {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    overflow: hidden;
+    background: var(--frontend-white);
+    border: 1px solid rgba(20, 83, 45, .07);
+    border-radius: 22px;
+    box-shadow:
+        0 18px 40px rgba(20, 83, 45, .055),
+        0 30px 70px rgba(20, 83, 45, .055);
+}
+
+.login-card {min-height: 570px;}
+.register-card {min-height: 680px;}
+
+/*BRAND PANEL*/
+.brand-panel {
+    position: relative;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--frontend-green-dark);
+}
+
+/* dekorasi kiri atas */
+.brand-panel::before {
+    content: "";
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    top: -285px;
+    left: -220px;
+    border: 1px solid rgba(74, 222, 128, .65);
+    border-radius: 50%;
+    background: rgba(22, 101, 52, .12);
+    pointer-events: none;
+}
+
+/* dekorasi kanan bawah */
+.brand-panel::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: -245px;
+    bottom: -245px;
+    border: 1px solid rgba(74, 222, 128, .65);
+    border-radius: 50%;
+    background: rgba(22, 101, 52, .12);
+    pointer-events: none;
+}
+
+/*BRAND CONTENT*/
+.brand-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 25px 20px 75px;
+    text-align: center;
+}
+
+/*Judul*/
+.brand-title {margin: 0;}
+.brand-title span {
+    display: inline-block;
+    color: var(--frontend-white);
+    font-family: "Oxanium", sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 5px;
+    text-shadow: 0 4px 12px rgba(20, 83, 45, .10);
+}
+
+/* GARIS*/
+.brand-line {
+    position: relative;
+    width: 60px;
+    height: 3px;
+    margin: 15px auto 25px;
+    background: var(--frontend-green-light);
+    border-radius: 10px;
+}
+.brand-line::before,
+.brand-line::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--frontend-green-medium);
+    transform: translateY(-50%);
+}
+.brand-line::before {left: -14px;}
+.brand-line::after {right: -14px;}
+
+/*LOGO*/
+.brand-logo {
+    display: block;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 22px;
+    padding: 10px;
+    object-fit: contain;
+    background: transparent;
+    border: 0;
+    filter: drop-shadow(0 10px 15px rgba(20, 83, 45, .10));
+}
+
+/*DESCRIPTION*/
+.brand-description {
+    margin: 0 auto 10px;
+    color: var(--frontend-white);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+/*OFFICE*/
+.brand-office {
+    margin: 0;
+    color: rgba(255, 255, 255, .92);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+/*BRAND BOTTOM*/
+.brand-bottom {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    bottom: 28px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: rgba(220, 252, 231, .45);
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+}
+.green-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: var(--frontend-green);
+    box-shadow: 0 0 8px rgba(74, 222, 128, .25);
+}
+
+/*FORM PANEL*/
+.auth-form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 55px;
+    background: var(--frontend-white);
+}
+.form-inner {
+    width: 100%;
+    max-width: 390px;
+}
+
+/*register*/
+.register-inner {max-width: 390px;}
+
+/*FOMR HEADLING*/
+.form-heading {margin-bottom: 24px;}
+.form-heading h1 {
+    margin: 0 0 7px;
+    color: var(--frontend-text);
+    font-family: "Oxanium", sans-serif;
+    font-size: 29px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+.form-heading p {
+    max-width: 340px;
+    margin: 0;
+    color: var(--frontend-muted);
+    font-size: 10.5px;
+    line-height: 1.6;
+}
+
+/*ALERT*/
+.auth-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 15px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 9px;
+    line-height: 1.45;
+}
+.auth-alert > i {
+    margin-top: 1px;
+    font-size: 13px;
+}
+.auth-alert button {
+    margin-left: auto;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+.alert-success-custom {
+    color: var(--frontend-green-medium);
+    background: var(--frontend-green-soft);
+}
+.alert-danger-custom {
+    color: var(--frontend-green-deep);
+    background: var(--frontend-green-soft);
+}
+.auth-alert ul {
+    margin: 3px 0 0;
+    padding-left: 15px;
+}
+
+
+/*FORM FIELD*/
+.form-field {margin-bottom: 14px;}
+.form-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--frontend-text);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/*MODERN INPUT*/
+.modern-input {
+    position: relative;
+    width: 100%;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--frontend-green-pale);
+    border: 1px solid var(--frontend-border);
+    border-radius: 10px;
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background-color .2s ease;
+}
+
+.modern-input:focus-within {
+    background: var(--frontend-white);
+    border-color: var(--frontend-green);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, .09);
+}
+
+.input-icon {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--frontend-green);
+    font-size: 14px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.modern-input:focus-within .input-icon {
+    color: var(--frontend-green-medium);
+}
+
+.modern-input input {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 0 15px 0 45px;
+    color: var(--frontend-text);
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font-family: "Inter", sans-serif;
+    font-size: 10.5px;
+}
+
+.modern-input input::placeholder {
+    color: #94A3B8;
+}
+
+
+/* =====================================================
+   TEXTAREA ALAMAT
+   TIDAK MENGUBAH STRUKTUR INPUT YANG SUDAH ADA
+===================================================== */
+
+.modern-input textarea {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    padding: 11px 15px 11px 45px;
+    color: var(--frontend-text);
+    background: transparent;
+    border: 0;
+    outline: 0;
+    resize: vertical;
+    font-family: "Inter", sans-serif;
+    font-size: 10.5px;
+    line-height: 1.5;
+}
+
+.modern-input textarea::placeholder {
+    color: #94A3B8;
+}
+
+.modern-input:has(textarea) {
+    height: 78px;
+    align-items: flex-start;
+}
+
+.modern-input:has(textarea) .input-icon {
+    top: 17px;
+    transform: none;
+}
+
+.modern-input:has(textarea) textarea:focus {
+    outline: 0;
+}
+
+
+/* ERROR */
+.modern-input.input-error {
+    background: var(--frontend-green-pale);
+    border-color: var(--frontend-green-medium);
+}
+
+.modern-input.input-error .input-icon {
+    color: var(--frontend-green-medium);
+}
+
+.field-error {
+    display: block;
+    margin-top: 4px;
+    color: var(--frontend-green-medium);
+    font-size: 8.5px;
+}
+
+
+/*OPTIONS*/
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 2px 0 20px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+}
+
+.remember input {
+    display: none;
+}
+
+.custom-checkbox {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--frontend-border);
+    border-radius: 4px;
+}
+
+.remember input:checked + .custom-checkbox {
+    background: var(--frontend-green);
+    border-color: var(--frontend-green);
+}
+
+.remember input:checked + .custom-checkbox::after {
+    content: "✓";
+    position: absolute;
+    top: -1px;
+    left: 2px;
+    color: var(--frontend-white);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.remember-text {
+    color: var(--frontend-muted);
+    font-size: 9px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.password-toggle i {
+    font-size: 17px;
+}
+
+.password-toggle:hover {
+    color: var(--green-dark, #176b3a);
+}
+
+
+/*LINK*/
+.auth-link {
+    color: var(--frontend-green);
+    font-size: 9px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-link:hover {
+    color: var(--frontend-green-medium);
+}
+
+
+/*BUTTON*/
+.auth-button {
+    width: 100%;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--frontend-white);
+    background: var(--frontend-green);
+    border: 0;
+    border-radius: 10px;
+    font-family: "Inter", sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(22, 163, 74, .17);
+    transition: .2s ease;
+}
+
+.auth-button:hover {
+    color: var(--frontend-white);
+    background: var(--frontend-green-medium);
+    transform: translateY(-1px);
+    box-shadow: 0 11px 24px rgba(22, 163, 74, .22);
+}
+
+.auth-button i {
+    font-size: 12px;
+    transition: transform .2s ease;
+}
+
+.auth-button:hover i {
+    transform: translateX(3px);
+}
+
+
+/*REGISTER TEXT*/
+.register-text {
+    margin-top: 16px;
+    color: var(--frontend-muted);
+    font-size: 9px;
+    text-align: center;
+}
+
+.register-text a {
+    margin-left: 4px;
+    color: var(--frontend-green-medium);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-text a:hover {
+    color: var(--frontend-green);
+}
+
+
+/*FOOTER*/
+.form-footer {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.form-footer span {
+    flex: 1;
+    height: 1px;
+    background: var(--frontend-border);
+}
+
+.form-footer p {
+    margin: 0;
+    color: #94A3B8;
+    font-size: 7px;
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 991px) {
+
+    .auth-container {
+        max-width: 850px;
+    }
+
+    .auth-card {
+        grid-template-columns: 40% 60%;
+    }
+
+    .login-card {
+        min-height: 550px;
+    }
+
+    .register-card {
+        min-height: 650px;
+    }
+
+    .auth-form-panel {
+        padding: 40px 35px;
+    }
+
+    .brand-logo {
+        width: 125px;
+        height: 125px;
+    }
+
+    .brand-title span {
+        font-size: 36px;
+    }
+}
+
+
+@media (max-width: 767px) {
+
+    .auth-page {
+        padding: 15px;
+    }
+
+    .auth-card {
+        display: block;
+        min-height: auto;
+        border-radius: 18px;
+    }
+
+    .brand-panel {
+        min-height: 330px;
+    }
+
+    .brand-content {
+        padding: 28px 15px 60px;
+    }
+
+    .brand-title span {
+        font-size: 31px;
+        letter-spacing: 3px;
+    }
+
+    .brand-line {
+        width: 52px;
+        height: 2px;
+        margin: 12px auto 20px;
+    }
+
+    .brand-logo {
+        width: 105px;
+        height: 105px;
+        margin-bottom: 17px;
+    }
+
+    .brand-description,
+    .brand-office {
+        font-size: 8.5px;
+    }
+
+    .brand-bottom {
+        bottom: 18px;
+        font-size: 6px;
+    }
+
+    .auth-form-panel {
+        padding: 35px 25px;
+    }
+
+    .form-inner {
+        max-width: 100%;
+    }
+
+    .form-heading h1 {
+        font-size: 24px;
+    }
+
+    .modern-input {
+        height: 46px;
+    }
+
+    /* ALAMAT DI MOBILE */
+    .modern-input:has(textarea) {
+        height: 82px;
+    }
+
+    .modern-input textarea {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+}
+
+
+@media (max-width: 420px) {
+
+    .auth-page {
+        padding: 8px;
+    }
+
+    .auth-card {
+        border-radius: 15px;
+    }
+
+    .brand-panel {
+        min-height: 300px;
+    }
+
+    .brand-title span {
+        font-size: 28px;
+        letter-spacing: 2.5px;
+    }
+
+    .brand-logo {
+        width: 90px;
+        height: 90px;
+    }
+
+    .brand-description,
+    .brand-office {
+        font-size: 7.5px;
+    }
+
+    .auth-form-panel {
+        padding: 28px 18px;
+    }
+
+    .form-heading h1 {
+        font-size: 22px;
+    }
+
+    .modern-input {
+        height: 45px;
+    }
+
+    /* ALAMAT DI LAYAR KECIL */
+    .modern-input:has(textarea) {
+        height: 85px;
+    }
+}
